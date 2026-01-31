@@ -52,7 +52,7 @@
       </property>
       <widget class="QWidget" name="tab">
        <attribute name="title">
-        <string>Cut</string>
+        <string>Videofile</string>
        </attribute>
        <layout class="QGridLayout" name="gridLayout_2">
         <property name="margin">
@@ -62,29 +62,45 @@
          <number>4</number>
         </property>
         <item row="0" column="0">
-         <widget class="TTCutVideoInfo" name="videoFileInfo">
+         <widget class="TTVideoTreeView" name="videoFileList" native="true">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
             <horstretch>1</horstretch>
-            <verstretch>1</verstretch>
+            <verstretch>0</verstretch>
            </sizepolicy>
           </property>
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>55</height>
+            <height>80</height>
            </size>
           </property>
           <property name="maximumSize">
            <size>
             <width>16777215</width>
-            <height>55</height>
+            <height>120</height>
            </size>
           </property>
-          <property name="sizeIncrement">
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="TTCutVideoInfo" name="videoFileInfo">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>1</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="minimumSize">
            <size>
-            <width>1</width>
-            <height>1</height>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>0</height>
            </size>
           </property>
           <property name="title">
@@ -92,7 +108,7 @@
           </property>
          </widget>
         </item>
-        <item row="1" column="0">
+        <item row="2" column="0">
          <layout class="QHBoxLayout" name="horizontalLayout">
           <property name="spacing">
            <number>6</number>
@@ -110,7 +126,7 @@
             </property>
             <property name="minimumSize">
              <size>
-              <width>400</width>
+              <width>320</width>
               <height>264</height>
              </size>
             </property>
@@ -127,7 +143,7 @@
              </size>
             </property>
             <property name="title">
-             <string/>
+             <string>Cut-Out Frame</string>
             </property>
            </widget>
           </item>
@@ -141,7 +157,7 @@
             </property>
             <property name="minimumSize">
              <size>
-              <width>400</width>
+              <width>320</width>
               <height>264</height>
              </size>
             </property>
@@ -158,13 +174,62 @@
              </size>
             </property>
             <property name="title">
-             <string/>
+             <string>Current Frame</string>
             </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="gbNavigation">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>250</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>280</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="title">
+             <string>Navigation</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayoutNav">
+             <property name="margin">
+              <number>4</number>
+             </property>
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <item row="0" column="0">
+              <widget class="TTCutFrameNavigation" name="navigation" native="true">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>240</width>
+                 <height>280</height>
+                </size>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </widget>
           </item>
          </layout>
         </item>
-        <item row="2" column="0">
+        <item row="3" column="0">
          <widget class="TTStreamNavigator" name="streamNavigator">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
@@ -189,7 +254,7 @@
           </property>
          </widget>
         </item>
-        <item row="3" column="0">
+        <item row="4" column="0">
          <layout class="QHBoxLayout" name="horizontalLayout_2">
           <property name="spacing">
            <number>6</number>
@@ -200,21 +265,21 @@
           <item>
            <widget class="QTabWidget" name="cutListTab">
             <property name="sizePolicy">
-             <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
-              <horstretch>4</horstretch>
+             <sizepolicy hsizetype="Expanding" vsizetype="Minimum">
+              <horstretch>1</horstretch>
               <verstretch>1</verstretch>
              </sizepolicy>
             </property>
             <property name="minimumSize">
              <size>
-              <width>600</width>
-              <height>180</height>
+              <width>0</width>
+              <height>160</height>
              </size>
             </property>
             <property name="maximumSize">
              <size>
               <width>16777215</width>
-              <height>220</height>
+              <height>200</height>
              </size>
             </property>
             <property name="sizeIncrement">
@@ -234,7 +299,7 @@
             </property>
             <widget class="QWidget" name="tab_4">
              <attribute name="title">
-              <string>Cut-Points</string>
+              <string>Cut List</string>
              </attribute>
              <layout class="QGridLayout" name="gridLayout_3">
               <property name="margin">
@@ -273,133 +338,52 @@
             </widget>
            </widget>
           </item>
-          <item>
-           <widget class="QTabWidget" name="tabWidget">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
-              <horstretch>1</horstretch>
-              <verstretch>1</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="minimumSize">
-             <size>
-              <width>240</width>
-              <height>180</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>240</width>
-              <height>220</height>
-             </size>
-            </property>
-            <property name="baseSize">
-             <size>
-              <width>0</width>
-              <height>190</height>
-             </size>
-            </property>
-            <property name="tabPosition">
-             <enum>QTabWidget::North</enum>
-            </property>
-            <property name="currentIndex">
-             <number>0</number>
-            </property>
-            <widget class="QWidget" name="tab_5">
-             <attribute name="title">
-              <string>Navigation</string>
-             </attribute>
-             <layout class="QGridLayout" name="gridLayout_4">
-              <property name="margin">
-               <number>0</number>
-              </property>
-              <property name="spacing">
-               <number>0</number>
-              </property>
-              <item row="0" column="0">
-               <widget class="TTCutFrameNavigation" name="navigation" native="true">
-                <property name="sizePolicy">
-                 <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
-                  <horstretch>1</horstretch>
-                  <verstretch>1</verstretch>
-                 </sizepolicy>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>0</height>
-                 </size>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </widget>
-          </item>
          </layout>
         </item>
        </layout>
       </widget>
       <widget class="QWidget" name="tab_2">
        <attribute name="title">
-        <string>Files</string>
+        <string>Audiofiles</string>
        </attribute>
        <layout class="QGridLayout" name="gridLayout_5">
-        <property name="horizontalSpacing">
-         <number>2</number>
-        </property>
-        <property name="verticalSpacing">
-         <number>40</number>
-        </property>
         <property name="margin">
          <number>4</number>
         </property>
+        <property name="spacing">
+         <number>4</number>
+        </property>
         <item row="0" column="0">
-         <widget class="QGroupBox" name="videoList">
+         <widget class="TTAudioTreeView" name="audioFileList" native="true">
           <property name="sizePolicy">
-           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>4</verstretch>
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>1</horstretch>
+            <verstretch>1</verstretch>
            </sizepolicy>
           </property>
-          <property name="title">
-           <string>Video Files</string>
-          </property>
-          <layout class="QGridLayout" name="gridLayout_7">
-           <property name="margin">
-            <number>4</number>
-           </property>
-           <property name="spacing">
-            <number>0</number>
-           </property>
-           <item row="0" column="0">
-            <widget class="TTVideoTreeView" name="videoFileList" native="true"/>
-           </item>
-          </layout>
          </widget>
         </item>
-        <item row="1" column="0">
-         <widget class="QGroupBox" name="audioFileInfo">
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_5">
+       <attribute name="title">
+        <string>Subtitles</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayout_10">
+        <property name="margin">
+         <number>4</number>
+        </property>
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item row="0" column="0">
+         <widget class="TTSubtitleTreeView" name="subtitleFileList" native="true">
           <property name="sizePolicy">
-           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>6</verstretch>
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>1</horstretch>
+            <verstretch>1</verstretch>
            </sizepolicy>
           </property>
-          <property name="title">
-           <string>Audio Files</string>
-          </property>
-          <layout class="QGridLayout" name="gridLayout_6">
-           <property name="margin">
-            <number>4</number>
-           </property>
-           <property name="spacing">
-            <number>0</number>
-           </property>
-           <item row="0" column="0">
-            <widget class="TTAudioTreeView" name="audioFileList" native="true"/>
-           </item>
-          </layout>
          </widget>
         </item>
        </layout>
@@ -436,10 +420,6 @@
     <property name="title">
      <string>File</string>
     </property>
-    <property name="icon">
-     <iconset>
-      <normaloff>../../ttcut_mac/ui</normaloff>../../ttcut_mac/ui</iconset>
-    </property>
     <widget class="QMenu" name="menuRecentProjects">
      <property name="title">
       <string>Recent Projects</string>
@@ -447,6 +427,7 @@
     </widget>
     <addaction name="actionOpenVideo"/>
     <addaction name="actionOpenAudio"/>
+    <addaction name="actionOpenSubtitle"/>
     <addaction name="separator"/>
     <addaction name="actionFileNew"/>
     <addaction name="actionFileOpen"/>
@@ -464,7 +445,7 @@
   <widget class="QStatusBar" name="statusbar"/>
   <action name="actionFileNew">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/filenew_16.xpm</normaloff>:/pixmaps/pixmaps/filenew_16.xpm</iconset>
    </property>
    <property name="text">
@@ -482,7 +463,7 @@
   </action>
   <action name="actionFileOpen">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/fileopen_16.xpm</normaloff>:/pixmaps/pixmaps/fileopen_16.xpm</iconset>
    </property>
    <property name="text">
@@ -497,7 +478,7 @@
   </action>
   <action name="actionFileSave">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/filesave_16.xpm</normaloff>:/pixmaps/pixmaps/filesave_16.xpm</iconset>
    </property>
    <property name="text">
@@ -512,7 +493,7 @@
   </action>
   <action name="actionFileSaveAs">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/filesaveas_16.xpm</normaloff>:/pixmaps/pixmaps/filesaveas_16.xpm</iconset>
    </property>
    <property name="text">
@@ -527,7 +508,7 @@
   </action>
   <action name="actionExit">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/exit_16.xpm</normaloff>:/pixmaps/pixmaps/exit_16.xpm</iconset>
    </property>
    <property name="text">
@@ -536,7 +517,7 @@
   </action>
   <action name="actionSaveCurrentFrame">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/saveimage_16.xpm</normaloff>:/pixmaps/pixmaps/saveimage_16.xpm</iconset>
    </property>
    <property name="text">
@@ -545,7 +526,7 @@
   </action>
   <action name="actionSettings">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/settings_16.xpm</normaloff>:/pixmaps/pixmaps/settings_16.xpm</iconset>
    </property>
    <property name="text">
@@ -562,7 +543,7 @@
   </action>
   <action name="actionOpenVideo">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/fileopen_16.xpm</normaloff>:/pixmaps/pixmaps/fileopen_16.xpm</iconset>
    </property>
    <property name="text">
@@ -577,7 +558,7 @@
   </action>
   <action name="actionOpenAudio">
    <property name="icon">
-    <iconset resource="../../ttcut_mac/ui/mainwindow.qrc">
+    <iconset resource="mainwindow.qrc">
      <normaloff>:/pixmaps/pixmaps/fileopen_16.xpm</normaloff>:/pixmaps/pixmaps/fileopen_16.xpm</iconset>
    </property>
    <property name="text">
@@ -588,6 +569,21 @@
    </property>
    <property name="toolTip">
     <string>Open Audio...</string>
+   </property>
+  </action>
+  <action name="actionOpenSubtitle">
+   <property name="icon">
+    <iconset resource="mainwindow.qrc">
+     <normaloff>:/pixmaps/pixmaps/fileopen_16.xpm</normaloff>:/pixmaps/pixmaps/fileopen_16.xpm</iconset>
+   </property>
+   <property name="text">
+    <string>Open Subtitle...</string>
+   </property>
+   <property name="iconText">
+    <string>Open Subtitle...</string>
+   </property>
+   <property name="toolTip">
+    <string>Open Subtitle...</string>
    </property>
   </action>
  </widget>
@@ -646,9 +642,15 @@
    <header>../gui/ttmarkertreeview.h</header>
    <container>1</container>
   </customwidget>
+  <customwidget>
+   <class>TTSubtitleTreeView</class>
+   <extends>QWidget</extends>
+   <header>../gui/ttsubtitletreeview.h</header>
+   <container>1</container>
+  </customwidget>
  </customwidgets>
  <resources>
-  <include location="../../ttcut_mac/ui/mainwindow.qrc"/>
+  <include location="mainwindow.qrc"/>
  </resources>
  <connections/>
 </ui>

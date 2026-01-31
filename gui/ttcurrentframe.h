@@ -36,6 +36,7 @@
 #include "../avstream//ttmpeg2videostream.h"
 
 class TTAVItem;
+class TTSubtitleStream;
 
 class TTCurrentFrame: public QWidget, Ui::TTCurrentFrameWidget
 {
@@ -49,6 +50,8 @@ class TTCurrentFrame: public QWidget, Ui::TTCurrentFrameWidget
 		int currentFramePos();
 		void saveCurrentFrame();
 		void closeVideoStream();
+		void setSubtitleStream(TTSubtitleStream* subtitleStream);
+		void clearSubtitleStream();
 
 		void wheelEvent(QWheelEvent * e);
 

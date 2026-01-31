@@ -55,10 +55,13 @@ public:
     void load(QString value);
     void play();
     void stop();
+    void setSubtitleFile(QString subtitleFile);
+    void clearSubtitleFile();
 
 protected:
     bool playMplayer(QString videoFile);
     bool stopMplayer();
+    void connectSignals();
 
 protected slots:
     void mplayerStarted();
@@ -69,7 +72,8 @@ protected slots:
 
 private:
     TTMessageLogger*   log;
-    QProcess*          mplayerProc;      
+    QProcess*          mplayerProc;
+    QString            currentSubtitleFile;
 };
 
 #endif

@@ -48,6 +48,7 @@
 #include "../data/ttcutparameter.h"
 
 #include <QCoreApplication>
+#include <QElapsedTimer>
 #include <stdio.h>
 #include <stdlib.h>
 #include <QDir>
@@ -142,7 +143,7 @@ int TTMpeg2VideoStream::createIndexList()
   int    current_pic_num = 0;
   int    index           = 0;
   quint8 start_code      = 0xFF;
-  QTime  time;
+  QElapsedTimer  time;
   TTPicturesHeader* current_pic  = NULL;
 
   index_list  = new TTVideoIndexList();
@@ -258,13 +259,16 @@ bool TTMpeg2VideoStream::createHeaderListFromMpeg2()
 {
   quint8         headerType;
   TTVideoHeader* newHeader;
-  QTime          time;
+  QElapsedTimer  time;
+  QElapsedTimer  updateTime;
+  const int      updateIntervalMs = 1000;  // Only update UI every 1 second
 
   header_list->clear();
 
   try
   {
     time.start();
+    updateTime.start();
     emit statusReport(StatusReportArgs::Start, tr("Creating Mpeg2-Header List"), stream_buffer->size());
 
     while(!stream_buffer->atEnd())
@@ -312,7 +316,11 @@ bool TTMpeg2VideoStream::createHeaderListFromMpeg2()
         header_list->add( newHeader );
       }
 
-      emit statusReport(StatusReportArgs::Step, QString(tr("Found %1 header")).arg(header_list->count()), stream_buffer->position());
+      // Throttle status updates to reduce UI flickering
+      if (updateTime.elapsed() >= updateIntervalMs) {
+        emit statusReport(StatusReportArgs::Step, QString(tr("Found %1 header")).arg(header_list->count()), stream_buffer->position());
+        updateTime.restart();
+      }
     }
     log->debugMsg(__FILE__, __LINE__, QString("time for creating header list %1ms").
         arg(time.elapsed()));
@@ -1011,7 +1019,7 @@ void TTMpeg2VideoStream::encodePart(int start, int end, TTCutParameter* cr)
   // remove temporary files
   QString rmCmd = QString("rm %1/encode.*").arg(mpeg2FileInfo.absolutePath());
 
-  if (system(rmCmd.toAscii().data()) < 0)
+  if (system(rmCmd.toLatin1().data()) < 0)
     log->errorMsg(__FILE__, __LINE__, QString(tr("system call %1 failed!")).arg(rmCmd));
 
   cr->setIsWriteMaxBitrate(savIsWriteMaxBitrate);
